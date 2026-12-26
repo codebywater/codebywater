@@ -13,7 +13,7 @@ I build practical software for developers, commerce and everyday tasks, with a f
 | Project | What it does |
 | :--- | :--- |
 | **[ShipCard](https://github.com/codebywater/shipcard)** · [Demo](https://codebywater.github.io/shipcard/) | Local-first release card studio. Design project announcements and export PNGs. |
-| **[GitHub City](https://github.com/codebywater/github-city)** | Turn GitHub repositories into an isometric SVG skyline. |
+| **[nalog-helper](https://github.com/codebywater/nalog-helper)** | Estimate taxes and contributions from Russian bank statements. |
 | **[WB-OZON-AI-TEAM](https://github.com/codebywater/WB-OZON-AI-TEAM)** | AI skills and a unit-economics calculator for marketplace sellers. |
 | **[vypiska](https://github.com/codebywater/vypiska)** | Dependency-free CSV bank statement parser for JavaScript and Python. |
 | **[Money Wrapped](https://github.com/codebywater/money-wrapped)** | Turn a bank statement into a visual year-in-review. |
@@ -21,7 +21,7 @@ I build practical software for developers, commerce and everyday tasks, with a f
 
 ## More open source
 
-[nalog-helper](https://github.com/codebywater/nalog-helper) · [subscription-hunter](https://github.com/codebywater/subscription-hunter) · [Poizon-parsing](https://github.com/codebywater/Poizon-parsing) · [flipper-os](https://github.com/codebywater/flipper-os)
+[subscription-hunter](https://github.com/codebywater/subscription-hunter) · [flipper-os](https://github.com/codebywater/flipper-os)
 
 ## Toolkit
 
