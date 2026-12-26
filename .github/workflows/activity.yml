@@ -1,0 +1,63 @@
+name: Update Waterline Activity
+
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/activity.yml'
+      - 'scripts/activity.mjs'
+      - 'tests/activity.test.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: waterline-activity
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Test activity generator
+        run: node --test tests/activity.test.mjs
+
+      - name: Render public activity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WATERLINE_OWNER: ${{ github.repository_owner }}
+        run: node scripts/activity.mjs
+
+      - name: Commit changed activity images
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- assets/activity-dark.svg assets/activity-light.svg
+          if git diff --cached --quiet; then
+            echo "Activity snapshot unchanged."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(profile): update Waterline Activity'
+          # Other profile workflows may update different files concurrently.
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
